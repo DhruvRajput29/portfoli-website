@@ -7,7 +7,6 @@ import {
   User,
   LogOut,
   ExternalLink,
-  RotateCcw,
   CheckCircle2,
   AlertCircle,
 } from "lucide-react";
@@ -31,7 +30,6 @@ const AdminPage = () => {
     portfolio,
     isRemote,
     updatePortfolio,
-    resetPortfolio,
   } = usePortfolio();
 
   const [authenticated, setAuthenticated] = useState(() => Boolean(getStoredToken()));
@@ -94,22 +92,6 @@ const AdminPage = () => {
     });
   };
 
-  const handleResetDefaults = async () => {
-    if (
-      !window.confirm(
-        "Reset all portfolio data back to the original code defaults? Any custom edits will be overwritten."
-      )
-    ) {
-      return;
-    }
-    try {
-      await resetPortfolio();
-      notify("Portfolio reset to defaults.");
-    } catch (err) {
-      notify(err.message || "Reset failed.", "error");
-    }
-  };
-
   if (!authenticated) {
     return <AdminLogin onSuccess={() => setAuthenticated(true)} />;
   }
@@ -139,15 +121,6 @@ const AdminPage = () => {
               <ExternalLink className="w-4 h-4" />
               View Live Site
             </Link>
-
-            <button
-              type="button"
-              onClick={handleResetDefaults}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-(--border) text-sm text-(--text-secondary) hover:text-amber-300 hover:border-amber-500/40 transition-colors cursor-pointer"
-            >
-              <RotateCcw className="w-4 h-4" />
-              Reset
-            </button>
 
             <button
               type="button"
