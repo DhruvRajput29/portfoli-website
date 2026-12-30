@@ -1,11 +1,21 @@
 import { usePortfolio } from "../../context/usePortfolio";
 
 const About = () => {
+<<<<<<< HEAD
   const { portfolio } = usePortfolio();
   const { about } = portfolio;
   const techskills = about.techSkills || [];
   const educationLines = (about.education || "").split("\n");
 
+=======
+  const techskills = [
+    "React",
+    "PHP",
+    "JavaScript",
+    "MySQL",
+    "Git",
+    "GitHub"];
+>>>>>>> be2eaeff1a0e77b2e68d607efea9571ba5bc6925
   return (
     <section
       id="about"
