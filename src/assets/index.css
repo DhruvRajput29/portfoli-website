@@ -23,6 +23,11 @@
 *{
     user-select: none;
 }
+input,
+textarea,
+select {
+  user-select: text;
+}
 html,
 body,
 #root {

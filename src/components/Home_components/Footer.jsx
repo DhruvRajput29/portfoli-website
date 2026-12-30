@@ -11,16 +11,16 @@ import {
 
 const Footer = () => {
   return (
-    <footer className="bg-(--bg-primary) border-t border-(--border) py-8 px-6">
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8">
+    <footer className="bg-(--bg-primary) border-t border-(--border) py-6 px-6">
+      <div className="max-w-5xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
 
         {/* Left */}
         <div className="text-center md:text-left">
-          <h2 className="text-2xl font-bold text-(--text-primary)">
+          <h2 className="text-xl font-bold text-(--text-primary)">
             Dhruv Rajput
           </h2>
 
-          <p className="mt-2 text-(--text-secondary)">
+          <p className="mt-1 text-sm text-(--text-secondary)">
             Full Stack Developer • BCA Student
           </p>
         </div>
@@ -132,8 +132,8 @@ const Footer = () => {
       </div>
 
       {/* Divider */}
-      <div className="border-t border-(--border) mt-6 pt-6 text-center">
-        <p className="text-(--text-secondary) capitalize text-lg">
+      <div className="border-t border-(--border) mt-5 pt-5 text-center">
+        <p className="text-(--text-secondary) capitalize text-sm sm:text-base">
            {new Date().getFullYear()} Made By 
            <a 
            href="https://www.linkedin.com/in/dhruv-rajput-29feb2006/" 

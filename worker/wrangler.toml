@@ -1,0 +1,14 @@
+name = "portfolio-admin-api"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+# Create this KV namespace with:
+# npx wrangler kv namespace create PORTFOLIO_KV
+# Then replace the id below with the generated namespace id.
+[[kv_namespaces]]
+binding = "PORTFOLIO_KV"
+id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+
+[vars]
+# Restrict to your live domain in production, e.g. "https://portfolio.dhruv-rajput.workers.dev"
+ALLOWED_ORIGIN = "*"

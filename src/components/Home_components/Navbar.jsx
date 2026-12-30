@@ -15,28 +15,28 @@ const Navbar = () => {
 
   return (
     <nav className="sticky top-0 z-50 bg-(--bg-primary) border-b border-(--border) backdrop-blur-lg">
-      <div className="max-w-7xl mx-auto px-6 lg:px-10">
+      <div className="max-w-6xl mx-auto px-6 lg:px-8">
 
         {/* Navbar */}
-        <div className="flex h-20 items-center justify-between">
+        <div className="flex h-16 items-center justify-between">
 
           {/* Logo */}
           <NavLink
             to="/"
-            className="text-2xl md:text-3xl font-bold text-(--text-primary) hover:text-(--primary) transition-colors duration-300"
+            className="text-xl md:text-2xl font-bold text-(--text-primary) hover:text-(--primary) transition-colors duration-300"
           >
             Dhruv Rajput
           </NavLink>
 
           {/* Desktop Menu */}
-          <ul className="hidden md:flex items-center gap-8">
+          <ul className="hidden md:flex items-center gap-6">
             {links.map((link) => (
               <li key={link.name}>
                 {link.type === "route" ? (
                   <NavLink
                     to={link.href}
                     className={({ isActive }) =>
-                      `relative text-lg transition duration-300 ${
+                      `relative text-base transition duration-300 ${
                         isActive
                           ? "text-(--primary)"
                           : "text-(--text-secondary) hover:text-(--primary)"
@@ -53,7 +53,7 @@ const Navbar = () => {
                 ) : (
                   <a
                     href={link.href}
-                    className="relative text-lg text-(--text-secondary)
+                    className="relative text-base text-(--text-secondary)
                     hover:text-(--primary) transition duration-300
                     after:absolute after:left-0 after:-bottom-1 after:h-0.5
                     after:w-0 after:bg-(--primary) after:transition-all
