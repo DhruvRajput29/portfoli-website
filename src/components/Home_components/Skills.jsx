@@ -1,35 +1,9 @@
-<<<<<<< HEAD
 import { usePortfolio } from "../../context/usePortfolio";
 import { renderSkillIcon } from "../../utils/skillIcons";
 
 const Skills = () => {
   const { portfolio } = usePortfolio();
   const skills = portfolio.skills;
-=======
-import {
-  FaHtml5,
-  FaCss3Alt,
-  FaJsSquare,
-  FaReact,
-  FaPhp,
-  FaGitAlt,
-  FaGithub,
-} from "react-icons/fa";
-
-import { SiMysql } from "react-icons/si";
-
-const Skills = () => {
-  const skills = [
-    { name: "HTML", icon: <FaHtml5 className="text-orange-500" aria-hidden="true" /> },
-    { name: "CSS", icon: <FaCss3Alt className="text-blue-500" aria-hidden="true" /> },
-    { name: "JavaScript", icon: <FaJsSquare className="text-yellow-400" aria-hidden="true" /> },
-    { name: "React", icon: <FaReact className="text-cyan-400" aria-hidden="true" /> },
-    { name: "PHP", icon: <FaPhp className="text-indigo-400" aria-hidden="true" /> },
-    { name: "MySQL", icon: <SiMysql className="text-sky-500" aria-hidden="true" /> },
-    { name: "Git", icon: <FaGitAlt className="text-red-500" aria-hidden="true" /> },
-    { name: "GitHub", icon: <FaGithub className="text-gray-200" aria-hidden="true" /> },
-  ];
->>>>>>> be2eaeff1a0e77b2e68d607efea9571ba5bc6925
 
   return (
     <section
