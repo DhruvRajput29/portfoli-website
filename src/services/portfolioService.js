@@ -118,10 +118,16 @@ export async function verifyAdminPin(pin) {
     return { token: result.token, mode: "remote" };
   }
 
-  // Local / preview mode fallback
-  const localPin = import.meta.env.VITE_ADMIN_PIN || "1234";
+  // Local / preview mode fallback (only when VITE_ADMIN_PIN is configured or in dev mode)
+  const localPin =
+    import.meta.env.VITE_ADMIN_PIN || (import.meta.env.DEV ? "1234" : "");
+  if (!localPin) {
+    throw new Error(
+      "Admin authentication is not configured. Deploy the Worker and set VITE_API_URL."
+    );
+  }
   if (pin !== localPin) {
-    throw new Error("Invalid PIN. (Default local preview PIN is 1234)");
+    throw new Error("Invalid admin password or PIN.");
   }
 
   const localToken = "local-preview-session";

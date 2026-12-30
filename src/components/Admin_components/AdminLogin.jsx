@@ -41,16 +41,12 @@ const AdminLogin = ({ onSuccess }) => {
             Back to Portfolio
           </Link>
 
-          <span
-            className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border ${
-              isRemote
-                ? "bg-green-500/10 text-green-400 border-green-500/30"
-                : "bg-amber-500/10 text-amber-400 border-amber-500/30"
-            }`}
-          >
-            <ShieldCheck className="w-3.5 h-3.5" />
-            {isRemote ? "Live Backend" : "Local Preview"}
-          </span>
+          {isRemote && (
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium border bg-green-500/10 text-green-400 border-green-500/30">
+              <ShieldCheck className="w-3.5 h-3.5" />
+              Live Backend
+            </span>
+          )}
         </div>
 
         <div className="flex flex-col items-center text-center mb-8">
@@ -108,13 +104,6 @@ const AdminLogin = ({ onSuccess }) => {
             {submitting ? "Verifying..." : "Unlock Admin Panel"}
           </button>
         </form>
-
-        {!isRemote && (
-          <p className="mt-6 text-xs text-center text-(--text-muted) leading-5">
-            Running in local preview mode (default PIN: <code className="text-(--text-secondary)">1234</code>).
-            Set <code className="text-(--text-secondary)">VITE_API_URL</code> to connect your Cloudflare Worker backend.
-          </p>
-        )}
       </div>
     </div>
   );

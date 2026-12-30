@@ -1,9 +1,9 @@
 import { useState } from "react";
-import { Plus, Pencil, Trash2, Eye, EyeOff, ExternalLink } from "lucide-react";
+import { Plus, Pencil, Trash2, Eye, EyeOff, ExternalLink, Clock } from "lucide-react";
 import { FaGithub } from "react-icons/fa";
 import ProjectFormModal from "./ProjectFormModal";
 
-const ProjectsTab = ({ projects, onUpdateProjects, notify }) => {
+const ProjectsTab = ({ projects, onUpdateProjects, onMoveToUpcoming, notify }) => {
   const [modalOpen, setModalOpen] = useState(false);
   const [editingProject, setEditingProject] = useState(null);
 
@@ -33,6 +33,18 @@ const ProjectsTab = ({ projects, onUpdateProjects, notify }) => {
     const next = projects.filter((p) => p.id !== project.id);
     await onUpdateProjects(next);
     notify(`Deleted "${project.title}".`);
+  };
+
+  const handleMoveToUpcoming = async (project) => {
+    if (
+      !window.confirm(
+        `Move "${project.title}" to Upcoming Projects? It will be removed from Live Projects.`
+      )
+    ) {
+      return;
+    }
+    await onMoveToUpcoming(project);
+    notify(`Moved "${project.title}" to Upcoming Projects.`);
   };
 
   const liveCount = projects.filter((p) => p.isLive !== false).length;
@@ -150,6 +162,16 @@ const ProjectsTab = ({ projects, onUpdateProjects, notify }) => {
                         <Eye className="w-4 h-4" /> Go Live
                       </>
                     )}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleMoveToUpcoming(project)}
+                    title="Move to Upcoming Projects"
+                    aria-label={`Move ${project.title} to Upcoming`}
+                    className="p-2 rounded-xl border border-(--border) text-(--text-secondary) hover:text-amber-300 hover:border-amber-500/40 cursor-pointer"
+                  >
+                    <Clock className="w-4 h-4" />
                   </button>
 
                   <button

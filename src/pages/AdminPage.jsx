@@ -79,6 +79,21 @@ const AdminPage = () => {
     });
   };
 
+  const handleMoveToUpcoming = async (liveProject) => {
+    const moved = {
+      ...liveProject,
+      id: Date.now(),
+      status: "In Progress",
+    };
+    delete moved.isLive;
+
+    await handleSafeUpdate({
+      ...portfolio,
+      projects: portfolio.projects.filter((p) => p.id !== liveProject.id),
+      upcomingProjects: [moved, ...portfolio.upcomingProjects],
+    });
+  };
+
   const handleResetDefaults = async () => {
     if (
       !window.confirm(
@@ -108,15 +123,11 @@ const AdminPage = () => {
             <h1 className="text-xl md:text-2xl font-bold text-(--text-primary)">
               Portfolio <span className="text-(--primary)">Admin</span>
             </h1>
-            <span
-              className={`px-2.5 py-0.5 rounded-full text-xs font-medium border ${
-                isRemote
-                  ? "bg-green-500/10 text-green-400 border-green-500/30"
-                  : "bg-amber-500/10 text-amber-400 border-amber-500/30"
-              }`}
-            >
-              {isRemote ? "Live Backend" : "Local Preview"}
-            </span>
+            {isRemote && (
+              <span className="px-2.5 py-0.5 rounded-full text-xs font-medium border bg-green-500/10 text-green-400 border-green-500/30">
+                Live Backend
+              </span>
+            )}
           </div>
 
           <div className="flex items-center gap-3">
@@ -175,22 +186,13 @@ const AdminPage = () => {
 
       {/* Main Content */}
       <main className="max-w-7xl mx-auto px-6 py-8">
-        {!isRemote && (
-          <div className="mb-6 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-200 text-sm">
-            <strong>Local Preview Mode:</strong> Changes are currently saved to this browser&apos;s{" "}
-            <code className="px-1.5 py-0.5 rounded bg-black/30">localStorage</code>. To make edits
-            live for all visitors worldwide, deploy the{" "}
-            <code className="px-1.5 py-0.5 rounded bg-black/30">worker/</code> Cloudflare Worker
-            and set <code className="px-1.5 py-0.5 rounded bg-black/30">VITE_API_URL</code>.
-          </div>
-        )}
-
         {activeTab === "projects" && (
           <ProjectsTab
             projects={portfolio.projects}
             onUpdateProjects={(nextProjects) =>
               handleSafeUpdate({ ...portfolio, projects: nextProjects })
             }
+            onMoveToUpcoming={handleMoveToUpcoming}
             notify={notify}
           />
         )}
