@@ -7,7 +7,7 @@ compatibility_date = "2025-01-01"
 # Then replace the id below with the generated namespace id.
 [[kv_namespaces]]
 binding = "PORTFOLIO_KV"
-id = "REPLACE_WITH_YOUR_KV_NAMESPACE_ID"
+id = "8bc4b3d0b8f248ed9e6b707e98681747"
 
 [vars]
 # Restrict to your live domain in production, e.g. "https://portfolio.dhruv-rajput.workers.dev"
